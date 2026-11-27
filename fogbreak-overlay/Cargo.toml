@@ -1,0 +1,42 @@
+[package]
+name = "fogbreak-deck"
+description = "Fogbreak Deck in the browser (Tidal Strata white-label overlay wrapping the full presentation UI on wasm32)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "fogbreak-deck"
+path = "src/main.rs"
+
+[dependencies]
+deckcraft-engine = { workspace = true }
+deckcraft-ui-egui = { workspace = true }
+egui = { workspace = true }
+log = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit"] }
+rfd = { workspace = true }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document",
+    "Element",
+    "HtmlElement",
+    "HtmlCanvasElement",
+    "Location",
+    "MediaQueryList",
+    "Event",
+    "EventTarget",
+    "CustomEvent",
+    "CustomEventInit",
+    "UrlSearchParams",
+] }

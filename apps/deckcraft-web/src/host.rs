@@ -133,11 +133,11 @@ impl Bridge {
             let Message::Open { name, data } = message else { return };
             if data.size() >= MAX_OPEN_BYTES {
                 log::warn!("host file {name} is 2 GiB or larger; not opened");
-                let _ = host.post_failed(&format!("{name} is 2 GiB or larger, which DeckCraft's web build cannot open"), None);
+                let _ = host.post_failed(&format!("{name} is 2 GiB or larger, which Fogbreak Deck's web build cannot open"), None);
                 return;
             }
             let FileData::Bytes(array) = data else {
-                log::warn!("host file {name} came as a File; DeckCraft reads bytes only; not opened");
+                log::warn!("host file {name} came as a File; Fogbreak Deck reads bytes only; not opened");
                 return;
             };
             // No name is no file: the presentation opens untitled, never under an invented name.
