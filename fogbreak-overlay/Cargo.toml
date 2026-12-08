@@ -14,10 +14,15 @@ name = "fogbreak-deck"
 path = "src/main.rs"
 
 [dependencies]
+deckcraft-geom = { workspace = true }
+deckcraft-model = { workspace = true }
 deckcraft-engine = { workspace = true }
 deckcraft-ui-egui = { workspace = true }
+fogbreak-craft-theme = { path = "../../craft-theme" }
+fogbreak-craft-mount = { path = "../../craft-mount" }
 egui = { workspace = true }
 log = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
@@ -34,6 +39,7 @@ web-sys = { version = "0.3", features = [
     "HtmlCanvasElement",
     "Location",
     "MediaQueryList",
+    "CssStyleDeclaration",
     "Event",
     "EventTarget",
     "CustomEvent",

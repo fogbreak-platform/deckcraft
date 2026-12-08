@@ -7,20 +7,20 @@
   <link data-trunk rel="rust" href="Cargo.toml" data-bin="fogbreak-deck" data-wasm-opt="z" data-weak-refs />
   <style>
     :root {
-      --bg-canvas: #F7FAFC;
-      --bg-panel: #FFFFFF;
-      --text-primary: #111821;
-      --text-muted: #526275;
+      --bg-canvas: #E8EEF3;
+      --bg-panel: #F7FAFC;
+      --text-primary: #0F1D2A;
+      --text-muted: #526574;
       --accent: #087F9C;
-      --border: #CBD5E1;
+      --border: #C6D2DE;
     }
     :root[data-theme="dark"] {
-      --bg-canvas: #111821;
-      --bg-panel: #1A2431;
-      --text-primary: #F7FAFC;
-      --text-muted: #94A3B8;
+      --bg-canvas: #18222F;
+      --bg-panel: #1C2836;
+      --text-primary: #E7EEF3;
+      --text-muted: #A3B4C0;
       --accent: #087F9C;
-      --border: #2B394B;
+      --border: #3A4C60;
     }
     html, body {
       margin: 0;
@@ -31,9 +31,10 @@
       overscroll-behavior: none;
       background: var(--bg-canvas);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      font-family: "Geist", system-ui, -apple-system, sans-serif;
+      font-size: 13px;
     }
-    canvas#fogbreak_canvas {
+    canvas[data-host="page"] {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -66,7 +67,7 @@
   </script>
 </head>
 <body>
-  <canvas id="fogbreak_canvas" data-host="page" data-engine="fogbreak-deck" data-rpc-key="fogbreakDeckHost" data-iframe="false"></canvas>
+  <canvas data-host="page" data-engine="fogbreak-deck" data-rpc-key="fogbreakDeckHost" data-auto-mount="true" data-iframe="false"></canvas>
   <div id="fogbreak_loading">Loading Fogbreak Deck&hellip;</div>
 </body>
 </html>
